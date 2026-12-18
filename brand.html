@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honest Brand | Corporate Branding, Printing and Merchandise in Kenya</title>
+  <meta name="description" content="Corporate branding, branded apparel, printing, signage, engraving, stationery and promotional products with your logo. Order on WhatsApp.">
+  <meta name="theme-color" content="#0b1c35">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="brand">
+  <div id="hb-header"></div>
+  <main id="main">
+    <section class="phero brand">
+      <div class="wrap phero-in">
+        <div>
+          <p class="kicker">Division 01 · Honest Brand</p>
+          <h1>Business identity and branding solutions</h1>
+          <p class="lead sub">Corporate branding, printing, promotional products, business stationery, signage and personalised merchandise. Small runs and bulk orders.</p>
+          <div class="hero-cta"><a class="btn orange" href="#shop">Shop branded products</a><a class="btn line" href="#quote">Request a quote</a></div>
+        </div>
+        <div class="phero-art" id="pheroArt"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="shead"><div><p class="kicker">Services</p><h2 class="title">What we brand and print</h2></div></div>
+        <div class="svc-grid" id="brandServices"></div>
+      </div>
+    </section>
+
+    <section class="sec soft" id="shop">
+      <div class="wrap">
+        <div class="shead"><div><p class="kicker">Shop</p><h2 class="title">Branded products</h2>
+          <p class="sub">Prices are per piece and include a one-colour logo. Bulk prices apply automatically from 20 pieces.</p></div></div>
+        <div id="brandShop"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quote">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Branding quote</p>
+          <h2 class="title">Tell us what you need branded</h2>
+          <p class="sub">For uniforms, event merchandise, signage or anything not in the shop. Your request opens in WhatsApp so you can attach your logo.</p>
+          <ul class="ticks"><li>Free design proof before production</li><li>Bulk prices from 20 pieces</li><li>Delivery across Kenya</li></ul>
+        </div>
+        <form class="card form" id="brandQuote" novalidate>
+          <label>What do you need?
+            <select name="item"><option>Staff uniforms</option><option>T-shirts or polos</option><option>Promotional gifts</option><option>Banners and signage</option><option>Vehicle branding</option><option>Business stationery</option><option>Engraving and awards</option><option>Logo and brand design</option><option>Something else</option></select>
+          </label>
+          <div class="row2">
+            <label>Quantity<input name="qty" inputmode="numeric" placeholder="e.g. 50"></label>
+            <label>Needed by (optional)<input name="date" type="date"></label>
+          </div>
+          <label>Details<textarea name="details" rows="3" required placeholder="Colours, sizes, where the logo goes, finish…"></textarea></label>
+          <fieldset class="pm-field"><legend>Do you have a logo?</legend>
+            <div class="seg"><label><input type="radio" name="logo" value="Yes, I will send it" checked>Yes, I'll send it</label><label><input type="radio" name="logo" value="No, please design one">No, design one for me</label></div>
+          </fieldset>
+          <div class="row2">
+            <label>Your name<input name="name" required autocomplete="name"></label>
+            <label>Business or organisation<input name="org" autocomplete="organization"></label>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn orange full" type="submit">Send request on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="sec soft">
+      <div class="wrap faq-in"><div><p class="kicker">Questions</p><h2 class="title">Branding FAQ</h2></div><div class="faq" data-faq="brand general"></div></div>
+    </section>
+  </main>
+
+  <div id="hb-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

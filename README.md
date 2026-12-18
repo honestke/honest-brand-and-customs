@@ -1,11 +1,34 @@
 # Honest Brand & Customs
 
-Website for a Kenyan business with two divisions:
+Website for a Kenyan business with three divisions:
 
-- **Honest Brand**: custom apparel, corporate branding, large-format printing, engraving, stationery and personalised gifts, with a shop, cart and ordering on WhatsApp.
-- **Honest Customs**: import, export, motor vehicle and transit clearing, air and sea freight, and delivery, with a quote request that opens in WhatsApp.
+- **Honest Brand**: corporate branding, branded apparel, printing and signage, promotional products, engraving and stationery.
+- **Honest Sports**: football jerseys, team kits, official licensed club and national team shirts, tracksuits, training wear, gym wear and sports accessories, with a Jersey Studio and bulk team orders.
+- **Honest Customs**: import, export, motor vehicle and transit clearing, air and sea freight, warehousing and delivery.
 
-It is a static site (HTML, CSS and JavaScript) with no build step and no backend.
+It is a static site (HTML, CSS and JavaScript) with no build step and no backend. Orders and quote requests are sent as pre-filled WhatsApp messages.
+
+## Pages
+
+| Page | What it has |
+| --- | --- |
+| `index.html` | Home: hero, three divisions, featured sportswear and branding products, custom branding showcase, customs summary, how it works, projects and reviews (hidden until you add some), quote chooser |
+| `sports.html` | Honest Sports: categories, shop by team, sports shop with filters, Jersey Studio, bulk team orders, FAQ |
+| `brand.html` | Honest Brand: services, branded products shop, branding quote form, FAQ |
+| `customs.html` | Honest Customs: services, clearing process, document checklist, customs quote form, FAQ |
+| `shop.html` | Shop all: search with suggestions, filters by division, category, team, size, colour, price and availability |
+| `about.html` | About the company and how it works |
+
+Every page shares the header with division menus, the footer, the cart, the product view and the floating WhatsApp button (`js/layout.js`).
+
+## Shopping features
+
+- Product view with front and back pictures, colours, sizes, quantity, name and number on jerseys, and a WhatsApp enquiry button.
+- **Ready to buy**, **Made to order** and **Ordered for you** labels on every product.
+- **Official licensed** label for genuine club and national team shirts. Those are ordered through authorised suppliers; never list copies under them.
+- Team and bulk prices applied automatically in the cart (set in `BULK_TIERS`).
+- **Jersey Studio**: style, two colours, sleeves, team name, crest upload (preview only, never uploaded), printed or embroidered crest, jersey or full kit, a roster of player names, numbers and sizes, a live front and back mockup and an estimate. Sends a quotation request on WhatsApp.
+- The cart is kept in the visitor's browser and checks minimum quantities before ordering.
 
 ## Run locally
 
@@ -13,18 +36,27 @@ It is a static site (HTML, CSS and JavaScript) with no build step and no backend
 npx serve .
 ```
 
-Or open `index.html` through any static file server.
+Or open the folder through any static file server.
 
 ## Edit content
 
 Everything you would normally change is in [`js/data.js`](js/data.js):
 
-- `SITE.whatsapp` and `SITE.phoneDisplay`: the contact number.
-- `BRAND_SERVICES` and `CUSTOMS_SERVICES`: the service cards.
-- `PRODUCTS`: shop items, prices in KES, minimum quantities and sizes.
-- `FAQS`: questions and answers.
+- `SITE`: the WhatsApp number, phone and location.
+- `DIVISIONS`, `BRAND_SERVICES`, `CUSTOMS_SERVICES`: division and service text.
+- `CATEGORIES`, `COLLECTIONS`: shop categories and shop-by-team collections.
+- `PRODUCTS`: name, price in KES, minimum quantity, status, colours, sizes and description.
+- `BULK_TIERS`: team and bulk discounts.
+- `FAQS`: questions and answers per division.
+- `PROJECTS` and `REVIEWS`: photos of finished work and genuine customer reviews. The section on the home page appears once you add some.
 
-The cart is kept in the visitor's browser. Orders and quote requests are sent as a pre-filled WhatsApp message, so no payment or personal data is stored by the site.
+### Product photos
+
+Product pictures are drawn in `js/art.js` so they take the colour a customer picks. To use a real photo, add `image: "img/products/name.jpg"` (and optionally `imageBack`) to the product in `data.js`.
+
+## Not built yet
+
+These are planned next steps and are not part of this site yet: M-Pesa and card checkout, customer accounts and order tracking, a business and wholesale portal, a shopping assistant, and automated shipment tracking.
 
 ## Deploy
 

@@ -1,13 +1,40 @@
 /* Honest Brand & Customs: site content.
-   Edit this file to change contact details, services, products and FAQs. */
+   Edit this file to change contact details, services, products, prices and FAQs.
+   Prices are in KES per piece. */
 
 window.SITE = {
   // WhatsApp number in international format, digits only.
   whatsapp: "254718880567",
   phoneDisplay: "+254 718 880 567",
+  location: "Nairobi, Kenya",
 };
 
-// Simple line icons (24x24 paths).
+/* ---------- divisions ---------- */
+window.DIVISIONS = {
+  brand: {
+    name: "Honest Brand",
+    short: "Brand",
+    page: "brand.html",
+    tagline: "Business identity and branding solutions.",
+    text: "Corporate branding, printing, promotional products, business stationery, signage and personalised merchandise.",
+  },
+  sports: {
+    name: "Honest Sports",
+    short: "Sports",
+    page: "sports.html",
+    tagline: "For teams, schools, academies and athletes.",
+    text: "Football jerseys, team kits, tracksuits, training wear, gym wear, sports accessories and personalised team merchandise.",
+  },
+  customs: {
+    name: "Honest Customs",
+    short: "Customs",
+    page: "customs.html",
+    tagline: "Moving goods across borders and into businesses.",
+    text: "Import and export clearance, vehicle clearing, freight forwarding, warehousing and delivery.",
+  },
+};
+
+/* ---------- icons (24x24 line paths) ---------- */
 window.ICONS = {
   shirt: '<path d="M8 3 3 6l2 4 3-1.5V21h8V8.5l3 1.5 2-4-5-3c-1 2-2.5 3-4 3S9 5 8 3z"/>',
   building: '<path d="M4 21V5l8-2v18M12 8h8v13M8 8h1M8 12h1M8 16h1M15 12h2M15 16h2M3 21h18"/>',
@@ -17,17 +44,27 @@ window.ICONS = {
   card: '<path d="M3 6h18v12H3zM7 10h6M7 14h4"/>',
   ship: '<path d="M3 17l2 4h14l2-4zM5 17V11h14v6M8 11V7h8v4M12 3v4"/>',
   plane: '<path d="M21 15 13 11V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z"/>',
-  car: '<path d="M5 16h14M3 16v-4l2-5h14l2 5v4zM7 16v2M17 16v2"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>',
+  car: '<path d="M5 16h14M3 16v-4l2-5h14l2 5v4zM7 16v2M17 16v2"/>',
   out: '<path d="M14 4h6v6M20 4 11 13M18 14v6H4V6h6"/>',
   warehouse: '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>',
   truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5 17 18M9.5 14.5 7 18M8 10 4 9"/>',
+  whistle: '<path d="M3 12a5 5 0 1 0 10 0V9h8v3h-5M8 12h.01"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
+  school: '<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  palette: '<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  clipboard: '<path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 12h8M8 16h5"/>',
+  factory: '<path d="M3 21V10l6 3V10l6 3V6h6v15zM7 17h2M12 17h2M17 17h2"/>',
 };
 
+/* ---------- services ---------- */
 window.BRAND_SERVICES = [
-  { icon: "shirt", title: "Custom apparel", text: "T-shirts, polos, hoodies, caps, uniforms and team jerseys, screen printed, heat pressed or embroidered." },
-  { icon: "building", title: "Corporate branding", text: "Logos, brand guides and branded staff kits for offices, shops, schools and events." },
-  { icon: "banner", title: "Large-format printing", text: "Roll-up banners, PVC banners, posters, vehicle branding, window graphics and signage." },
-  { icon: "gift", title: "Personalised gifts", text: "Mugs, water bottles, notebooks, keyholders and gift hampers with names, photos or logos." },
+  { icon: "building", title: "Corporate branding", text: "Logos, brand guides, staff uniforms and branded kits for offices, shops, schools and events." },
+  { icon: "shirt", title: "Branded apparel", text: "T-shirts, polos, hoodies, caps and work uniforms, screen printed, heat pressed or embroidered." },
+  { icon: "banner", title: "Signage and large format", text: "Roll-up banners, PVC banners, posters, vehicle branding, window graphics and shop signs." },
+  { icon: "gift", title: "Promotional products", text: "Mugs, water bottles, notebooks, tote bags and gift hampers with your logo or a personal message." },
   { icon: "pen", title: "Engraving", text: "Laser engraving on wood, metal, acrylic and glass: awards, plaques, pens and name tags." },
   { icon: "card", title: "Business stationery", text: "Business cards, letterheads, flyers, brochures, stickers, receipt books and branded packaging." },
 ];
@@ -37,42 +74,148 @@ window.CUSTOMS_SERVICES = [
   { icon: "out", title: "Export clearance", text: "Export entries, certificates of origin and the paperwork your buyer's country asks for." },
   { icon: "car", title: "Motor vehicle clearance", text: "Clearing for imported cars and motorbikes, including duty estimates and registration support." },
   { icon: "plane", title: "Air freight", text: "Courier and air cargo cleared at JKIA, from small parcels to full air shipments." },
-  { icon: "warehouse", title: "Transit cargo", text: "Goods passing through Kenya to Uganda, Rwanda, South Sudan and the wider region." },
+  { icon: "warehouse", title: "Transit and warehousing", text: "Goods passing through Kenya to Uganda, Rwanda and South Sudan, and short-term storage." },
   { icon: "truck", title: "Transport and delivery", text: "Container haulage and last-mile delivery from the port or airport to your door." },
 ];
 
-window.CATEGORIES = [
-  { id: "all", label: "All" },
-  { id: "apparel", label: "Apparel" },
-  { id: "gifts", label: "Gifts" },
-  { id: "print", label: "Print" },
-  { id: "engraving", label: "Engraving" },
+/* ---------- colours ---------- */
+const C = {
+  navy: { name: "Navy", hex: "#0b1c35" },
+  orange: { name: "Orange", hex: "#ff6b35" },
+  white: { name: "White", hex: "#f7f7f7" },
+  black: { name: "Black", hex: "#1d2026" },
+  red: { name: "Red", hex: "#d62839" },
+  royal: { name: "Royal blue", hex: "#1f56c9" },
+  sky: { name: "Sky blue", hex: "#6cb4ee" },
+  green: { name: "Green", hex: "#1a9c55" },
+  yellow: { name: "Yellow", hex: "#f7c600" },
+  maroon: { name: "Maroon", hex: "#7a1f2b" },
+  purple: { name: "Purple", hex: "#5b2a86" },
+  grey: { name: "Grey", hex: "#8a94a3" },
+  sand: { name: "Sand", hex: "#e9dcc3" },
+  pink: { name: "Pink", hex: "#e96c9a" },
+};
+window.COLOURS = C;
+const KIT_COLOURS = [C.red, C.royal, C.sky, C.navy, C.green, C.yellow, C.orange, C.black, C.white, C.maroon, C.purple];
+
+const ADULT = ["S", "M", "L", "XL", "XXL"];
+const ALL_SIZES = ["Kids 6-8", "Kids 10-12", "S", "M", "L", "XL", "XXL"];
+
+/* Quantity discounts applied automatically in the cart for items with `bulk: true`.
+   `min` is the quantity of one item in the cart at which the discount starts. */
+window.BULK_TIERS = [
+  { min: 20, off: 0.05 },
+  { min: 50, off: 0.1 },
+  { min: 100, off: 0.15 },
 ];
 
-// Prices in KES per piece. `min` is the minimum order quantity.
+/* ---------- categories ---------- */
+window.CATEGORIES = {
+  brand: [
+    { id: "apparel", label: "Branded apparel" },
+    { id: "promo", label: "Promotional gifts" },
+    { id: "print", label: "Print and signage" },
+    { id: "engraving", label: "Engraving" },
+  ],
+  sports: [
+    { id: "jerseys", label: "Football jerseys", icon: "shirt" },
+    { id: "kits", label: "Team kits", icon: "users" },
+    { id: "training", label: "Training wear", icon: "whistle" },
+    { id: "tracksuits", label: "Tracksuits", icon: "shirt" },
+    { id: "activewear", label: "Gym and activewear", icon: "trophy" },
+    { id: "accessories", label: "Accessories", icon: "ball" },
+    { id: "team", label: "Custom team orders", icon: "school" },
+  ],
+};
+
+/* Shop-by-team collections. `licensed: true` means official licensed merchandise,
+   sourced through authorised suppliers; never list replicas under these. */
+window.COLLECTIONS = [
+  { id: "epl", label: "English Premier League", licensed: true },
+  { id: "laliga", label: "La Liga", licensed: true },
+  { id: "ucl", label: "Champions League clubs", licensed: true },
+  { id: "international", label: "International football", licensed: true },
+  { id: "kenyan", label: "Kenyan football", licensed: false },
+  { id: "custom", label: "Custom team jerseys", licensed: false },
+];
+
+/* ---------- products ----------
+   status: "ready" = in stock, ships now; "made" = made to order; "sourced" = official item ordered for you.
+   art: drawing used for the product picture; it takes the selected colour.
+   licence: "official" for licensed club or national team merchandise, "honest" for original Honest designs. */
 window.PRODUCTS = [
-  { id: "tee", cat: "apparel", name: "Branded cotton T-shirt", price: 650, min: 10, art: "tee", color: "#ff6b1a", options: ["S", "M", "L", "XL", "XXL"] },
-  { id: "polo", cat: "apparel", name: "Embroidered polo shirt", price: 1200, min: 10, art: "tee", color: "#123a6b", options: ["S", "M", "L", "XL", "XXL"] },
-  { id: "hoodie", cat: "apparel", name: "Printed hoodie", price: 2200, min: 5, art: "hoodie", color: "#2b2f36", options: ["S", "M", "L", "XL"] },
-  { id: "cap", cat: "apparel", name: "Embroidered cap", price: 550, min: 10, art: "cap", color: "#1faa59" },
-  { id: "jersey", cat: "apparel", name: "Team jersey with name and number", price: 1500, min: 11, art: "tee", color: "#d62839", options: ["S", "M", "L", "XL"] },
-  { id: "mug", cat: "gifts", name: "Printed ceramic mug", price: 450, min: 1, art: "mug", color: "#ff6b1a" },
-  { id: "bottle", cat: "gifts", name: "Steel water bottle with logo", price: 1100, min: 5, art: "bottle", color: "#123a6b" },
-  { id: "notebook", cat: "gifts", name: "A5 branded notebook", price: 600, min: 10, art: "notebook", color: "#2b2f36" },
-  { id: "tote", cat: "gifts", name: "Printed canvas tote bag", price: 500, min: 10, art: "tote", color: "#e9dcc3" },
-  { id: "cards", cat: "print", name: "Business cards (box of 100)", price: 1500, min: 1, art: "cards", color: "#0b1d36" },
-  { id: "rollup", cat: "print", name: "Roll-up banner with stand", price: 7500, min: 1, art: "rollup", color: "#ff6b1a" },
-  { id: "stickers", cat: "print", name: "Logo stickers (sheet of 50)", price: 800, min: 1, art: "stickers", color: "#1faa59" },
-  { id: "plaque", cat: "engraving", name: "Engraved award plaque", price: 2800, min: 1, art: "plaque", color: "#8a5a2b" },
-  { id: "pen", cat: "engraving", name: "Engraved metal pen", price: 350, min: 10, art: "pen", color: "#2b2f36" },
-  { id: "keyholder", cat: "engraving", name: "Engraved keyholder", price: 300, min: 10, art: "key", color: "#9aa5b1" },
+  // ---- Honest Brand ----
+  { id: "tee", div: "brand", cat: "apparel", name: "Branded cotton T-shirt", price: 650, min: 10, status: "made", bulk: true, art: "tee", colours: [C.white, C.black, C.navy, C.red, C.orange, C.grey], sizes: ADULT, desc: "180 gsm cotton T-shirt with your logo printed on the chest. One colour print included." },
+  { id: "polo", div: "brand", cat: "apparel", name: "Embroidered polo shirt", price: 1200, min: 10, status: "made", bulk: true, art: "polo", colours: [C.navy, C.white, C.black, C.maroon, C.royal], sizes: ADULT, desc: "Pique polo with your logo embroidered on the chest. A favourite for staff uniforms." },
+  { id: "hoodie", div: "brand", cat: "apparel", name: "Printed hoodie", price: 2200, min: 5, status: "made", bulk: true, art: "hoodie", colours: [C.black, C.navy, C.grey, C.maroon], sizes: ADULT, desc: "Brushed fleece hoodie with a front print. Add a back print on request." },
+  { id: "cap", div: "brand", cat: "apparel", name: "Embroidered cap", price: 550, min: 10, status: "made", bulk: true, art: "cap", colours: [C.navy, C.black, C.white, C.red, C.green], desc: "Six-panel cap with a 3D embroidered logo and adjustable strap." },
+  { id: "mug", div: "brand", cat: "promo", name: "Printed ceramic mug", price: 450, min: 1, status: "made", bulk: true, art: "mug", colours: [C.white, C.black], desc: "330 ml ceramic mug printed with a logo, photo or message. Dishwasher safe." },
+  { id: "bottle", div: "brand", cat: "promo", name: "Steel water bottle with logo", price: 1100, min: 5, status: "made", bulk: true, art: "bottle", colours: [C.navy, C.black, C.white, C.orange], desc: "750 ml stainless steel bottle, laser engraved or printed." },
+  { id: "notebook", div: "brand", cat: "promo", name: "A5 branded notebook", price: 600, min: 10, status: "made", bulk: true, art: "notebook", colours: [C.black, C.navy, C.maroon], desc: "Hard-cover A5 notebook with your logo debossed or printed on the cover." },
+  { id: "tote", div: "brand", cat: "promo", name: "Printed canvas tote bag", price: 500, min: 10, status: "made", bulk: true, art: "tote", colours: [C.sand, C.black, C.navy], desc: "Heavy canvas tote, printed on one side. Great for events and shops." },
+  { id: "cards", div: "brand", cat: "print", name: "Business cards (box of 100)", price: 1500, min: 1, status: "made", art: "cards", colours: [C.navy, C.white, C.black], desc: "350 gsm matt cards, printed both sides. Design help included." },
+  { id: "rollup", div: "brand", cat: "print", name: "Roll-up banner with stand", price: 7500, min: 1, status: "made", art: "rollup", colours: [C.orange, C.navy], desc: "85 x 200 cm banner with an aluminium stand and carry bag." },
+  { id: "stickers", div: "brand", cat: "print", name: "Logo stickers (sheet of 50)", price: 800, min: 1, status: "made", art: "stickers", colours: [C.green, C.orange, C.navy], desc: "Waterproof vinyl stickers, cut to the shape of your logo." },
+  { id: "plaque", div: "brand", cat: "engraving", name: "Engraved award plaque", price: 2800, min: 1, status: "made", art: "plaque", colours: [{ name: "Walnut", hex: "#8a5a2b" }, C.black], desc: "Wooden plaque with an engraved metal plate. Text and logo included." },
+  { id: "pen", div: "brand", cat: "engraving", name: "Engraved metal pen", price: 350, min: 10, status: "made", bulk: true, art: "pen", colours: [C.black, C.navy, C.grey], desc: "Metal ballpoint pen engraved with a name or logo." },
+  { id: "keyholder", div: "brand", cat: "engraving", name: "Engraved keyholder", price: 300, min: 10, status: "made", bulk: true, art: "key", colours: [C.grey, C.black], desc: "Metal keyholder engraved on both sides." },
+
+  // ---- Honest Sports ----
+  { id: "custom-jersey", div: "sports", cat: "jerseys", collection: "custom", name: "Custom football jersey", price: 1200, min: 1, status: "made", bulk: true, licence: "honest", art: "jersey", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, badge: "Name and number included", desc: "Breathable sublimated jersey in your team colours, with your crest, player name and number. Design yours in the Jersey Studio." },
+  { id: "official-epl", div: "sports", cat: "jerseys", collection: "epl", name: "Official Premier League club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed home, away or third shirt for the club you choose, ordered through authorised suppliers. Tell us the club and season and we confirm price and delivery time." },
+  { id: "official-laliga", div: "sports", cat: "jerseys", collection: "laliga", name: "Official La Liga club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the La Liga club you choose, ordered through authorised suppliers." },
+  { id: "official-ucl", div: "sports", cat: "jerseys", collection: "ucl", name: "Official European club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for a club playing in European competition, ordered through authorised suppliers." },
+  { id: "official-national", div: "sports", cat: "jerseys", collection: "international", name: "Official national team jersey", price: 7000, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your team's colours", hex: "#3d4b63" }], sizes: ALL_SIZES, askTeam: true, desc: "Genuine licensed national team shirt for the country you choose, ordered through authorised suppliers." },
+  { id: "kenya-tee", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya colours supporter jersey", price: 1500, min: 1, personalise: 200, status: "ready", bulk: true, licence: "honest", art: "jersey", pattern: "sash", colours: [C.black, C.red, C.green, C.white], sizes: ALL_SIZES, desc: "Original Honest design in black, red, green and white for match days. Add a name and number for KES 200." },
+  { id: "local-club", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenyan club and county team jersey", price: 1300, min: 11, status: "made", bulk: true, licence: "honest", art: "jersey", pattern: "hoops", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, desc: "Made for local clubs, county teams and community leagues in your own colours and crest." },
+  { id: "team-kit", div: "sports", cat: "kits", collection: "custom", name: "Full team kit: jersey, shorts and socks", price: 2200, min: 11, status: "made", bulk: true, licence: "honest", art: "kit", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, badge: "Best for teams", desc: "Sublimated jersey with crest, name and number, matching shorts with number, and socks. Priced per player." },
+  { id: "gk-kit", div: "sports", cat: "kits", collection: "custom", name: "Goalkeeper kit with padded shorts", price: 2600, min: 1, status: "made", bulk: true, licence: "honest", art: "jersey", pattern: "halves", long: true, colours: [C.yellow, C.green, C.black, C.orange, C.pink], sizes: ALL_SIZES, custom: true, desc: "Long-sleeve keeper jersey and padded shorts in a colour that stands apart from your outfield kit." },
+  { id: "training-top", div: "sports", cat: "training", name: "Training top", price: 1100, min: 1, status: "ready", bulk: true, licence: "honest", art: "jersey", pattern: "panel", colours: [C.navy, C.black, C.orange, C.royal, C.grey], sizes: ALL_SIZES, desc: "Lightweight quick-dry training top. Add your club crest from 10 pieces." },
+  { id: "training-shorts", div: "sports", cat: "training", name: "Training shorts", price: 700, min: 1, status: "ready", bulk: true, licence: "honest", art: "shorts", colours: [C.black, C.navy, C.white, C.royal], sizes: ALL_SIZES, desc: "Light shorts with an elastic waist and drawcord." },
+  { id: "bibs", div: "sports", cat: "training", name: "Training bibs (set of 10)", price: 2500, min: 1, status: "ready", licence: "honest", art: "bib", colours: [C.orange, C.yellow, C.green, C.royal], desc: "Mesh bibs in one colour, numbered 1 to 10." },
+  { id: "team-tracksuit", div: "sports", cat: "tracksuits", collection: "custom", name: "Team tracksuit with crest", price: 4200, min: 10, status: "made", bulk: true, licence: "honest", art: "tracksuit", colours: [C.navy, C.black, C.royal, C.maroon, C.green], sizes: ALL_SIZES, custom: true, desc: "Quarter-zip top and tapered pants with your crest embroidered and initials on the leg." },
+  { id: "tracksuit", div: "sports", cat: "tracksuits", name: "Everyday tracksuit", price: 4800, min: 1, status: "ready", licence: "honest", art: "tracksuit", colours: [C.black, C.grey, C.navy], sizes: ADULT, desc: "Full-zip jacket and joggers in soft stretch fabric." },
+  { id: "compression-tee", div: "sports", cat: "activewear", name: "Gym compression tee", price: 1300, min: 1, status: "ready", licence: "honest", art: "tee", colours: [C.black, C.navy, C.grey, C.orange], sizes: ADULT, desc: "Close-fitting quick-dry top for the gym and running." },
+  { id: "running-shorts", div: "sports", cat: "activewear", name: "Running shorts", price: 900, min: 1, status: "ready", licence: "honest", art: "shorts", colours: [C.black, C.navy, C.orange], sizes: ADULT, desc: "Split-hem running shorts with a zip key pocket." },
+  { id: "active-set", div: "sports", cat: "activewear", name: "Women's activewear set", price: 3200, min: 1, status: "ready", licence: "honest", art: "activeset", colours: [C.black, C.purple, C.pink, C.navy], sizes: ["XS", "S", "M", "L", "XL"], desc: "Sports bra and high-waist leggings in matching colours." },
+  { id: "socks", div: "sports", cat: "accessories", name: "Football socks", price: 350, min: 1, status: "ready", bulk: true, licence: "honest", art: "sock", colours: [C.white, C.black, C.red, C.royal, C.navy, C.yellow, C.green], sizes: ["Kids", "Adult"], desc: "Cushioned football socks with a ribbed calf." },
+  { id: "sports-bag", div: "sports", cat: "accessories", name: "Team sports bag", price: 2200, min: 1, status: "ready", bulk: true, licence: "honest", art: "bag", colours: [C.black, C.navy, C.red], desc: "Holdall with a boot compartment. Add your crest from 10 bags." },
+  { id: "shin-guards", div: "sports", cat: "accessories", name: "Shin guards", price: 800, min: 1, status: "ready", licence: "honest", art: "shin", colours: [C.black, C.white, C.orange], sizes: ["Kids", "S", "M", "L"], desc: "Light shin guards with ankle sleeves." },
+  { id: "match-ball", div: "sports", cat: "accessories", name: "Match football, size 5", price: 2500, min: 1, status: "ready", licence: "honest", art: "ball", colours: [C.white, C.orange], desc: "Stitched training and match ball for grass and turf." },
+  { id: "cones", div: "sports", cat: "accessories", name: "Training cones (set of 20)", price: 1500, min: 1, status: "ready", licence: "honest", art: "cones", colours: [C.orange, C.yellow], desc: "Flat marker cones with a carry stand." },
+  { id: "sports-cap", div: "sports", cat: "accessories", name: "Sports cap", price: 650, min: 1, status: "ready", licence: "honest", art: "cap", colours: [C.black, C.navy, C.white, C.orange], desc: "Light, breathable cap for training and running." },
+  { id: "school-kit", div: "sports", cat: "team", collection: "custom", name: "School and academy kit package", price: 2000, min: 20, status: "made", bulk: true, licence: "honest", art: "kit", pattern: "stripes", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, badge: "For schools", desc: "Games kit for every student or player: jersey with school crest, shorts and socks. Priced per student, with a free design proof." },
+  { id: "tournament-pack", div: "sports", cat: "team", collection: "custom", name: "Tournament team pack", price: 2400, min: 11, status: "made", bulk: true, licence: "honest", art: "kit", pattern: "halves", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, desc: "Kit for tournaments and corporate games: jerseys with sponsor logo, shorts, socks and a captain's armband." },
 ];
 
-window.FAQS = [
-  { q: "Can I order a single branded item?", a: "Yes for mugs, plaques, banners and business cards. T-shirts, caps and most gifts have a small minimum, shown on each item." },
-  { q: "How long does a branding order take?", a: "Most orders are ready in 3 to 5 working days after you approve the artwork. Large or embroidered orders can take longer; we give you a date when we confirm." },
-  { q: "Do you design the artwork?", a: "Yes. Send us your logo or an idea. Simple layouts are free with your order, and full logo design is quoted separately." },
-  { q: "How do I pay?", a: "We confirm the order and the final price on WhatsApp first. You then pay by M-Pesa or bank transfer. Customs duties and taxes are paid directly to the government." },
-  { q: "How much will my customs duty be?", a: "It depends on the goods, their value and where they come from. Send your invoice and we give you an estimate before anything is lodged." },
-  { q: "Can you clear a car I bought abroad?", a: "Yes. Share the bill of lading, the logbook or export certificate and the invoice, and we estimate the duty and handle the clearing and delivery." },
-];
+/* ---------- FAQs ---------- */
+window.FAQS = {
+  brand: [
+    { q: "Can I order a single branded item?", a: "Yes for mugs, plaques, banners and business cards. T-shirts, caps and most gifts have a small minimum, shown on each item." },
+    { q: "How long does a branding order take?", a: "Most orders are ready in 3 to 5 working days after you approve the artwork. Large or embroidered orders can take longer; we give you a date when we confirm." },
+    { q: "Do you design the artwork?", a: "Yes. Send us your logo or an idea. Simple layouts are free with your order, and full logo design is quoted separately." },
+  ],
+  sports: [
+    { q: "Are your club jerseys genuine?", a: "Items marked Official licensed are genuine products ordered through authorised suppliers. Everything else in Honest Sports is an original Honest design or made in your own team's colours and crest. We do not sell copies of club or national team kits." },
+    { q: "How long do custom jerseys take?", a: "Usually 7 to 10 working days after you approve the design proof. Tell us your match or tournament date and we will plan around it." },
+    { q: "Can every player have a different size, name and number?", a: "Yes. Add each player in the Jersey Studio, or send us a list, and every jersey is made to that roster." },
+    { q: "Do you give team discounts?", a: "Yes. Discounts apply automatically from 20 pieces of the same item, and rise at 50 and 100 pieces." },
+  ],
+  customs: [
+    { q: "How much will my customs duty be?", a: "It depends on the goods, their value and where they come from. Send your invoice and we give you an estimate before anything is lodged." },
+    { q: "Can you clear a car I bought abroad?", a: "Yes. Share the bill of lading, the logbook or export certificate and the invoice, and we estimate the duty and handle the clearing and delivery." },
+    { q: "Who pays the duties?", a: "Duties and taxes are paid directly to the government. Our fees are shown separately on your quote." },
+  ],
+  general: [
+    { q: "How do I pay?", a: "We confirm your order and the final price on WhatsApp first. You then pay by M-Pesa or bank transfer." },
+    { q: "Do you deliver outside Nairobi?", a: "Yes, across Kenya by courier or parcel service. Delivery cost depends on the town and is confirmed with your order." },
+  ],
+};
+
+/* ---------- your work and reviews ----------
+   Add real photos of finished work and genuine customer reviews here.
+   Sections that use these stay hidden while the lists are empty.
+   Example project: { title: "Academy home kits", division: "sports", image: "img/work/academy.jpg", text: "40 kits for ..." }
+   Example review:  { name: "Coach, Example FC", text: "...", division: "sports" } */
+window.PROJECTS = [];
+window.REVIEWS = [];
