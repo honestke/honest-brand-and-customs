@@ -615,7 +615,7 @@
     const grid = $(".pgrid", root);
 
     const haystack = (p) =>
-      [p.name, p.desc, catLabel(p), collectionLabel(p), D[p.div].name, ...(p.colours || []).map((c) => c.name), p.licence === "official" ? "official licensed club" : ""].join(" ").toLowerCase();
+      [p.name, p.desc, p.tags || "", catLabel(p), collectionLabel(p), D[p.div].name, ...(p.colours || []).map((c) => c.name), p.licence === "official" ? "official licensed club" : ""].join(" ").toLowerCase();
     // Every search word must start a word in the product's text ("red" finds Red, not "ordered").
     const words = new Map(scope.map((p) => [p.id, haystack(p).split(/[^a-z0-9]+/).filter(Boolean)]));
     const matchesQ = (p, q) => q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).every((w) => words.get(p.id).some((x) => x.startsWith(w)));

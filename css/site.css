@@ -429,7 +429,7 @@ a.c-card:hover{border-color:var(--navy2)}
 .ticker div{display:inline-block;animation:tick 30s linear infinite}
 .ticker span{margin:0 22px}
 @keyframes tick{to{transform:translateX(-50%)}}
-.cat-tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cat-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
 .cat-tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;overflow:hidden}
 .cat-tile::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:width .25s}
 .cat-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}

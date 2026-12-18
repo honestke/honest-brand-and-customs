@@ -9,7 +9,7 @@
   $("#sHeroArt").innerHTML =
     `<div class="front">${ART.svg("jersey", { colour: "#0b1c35", pattern: "stripes", accent: "#ff6b35", team: "HONEST" })}</div>` +
     `<div class="back">${ART.svg("jersey", { colour: "#f7f7f7", view: "back", name: "Wanjiru", number: "9", accent: "#0b1c35" })}</div>`;
-  const words = ["Football jerseys", "Team kits", "Names and numbers", "Tracksuits", "Training wear", "Gym wear", "Schools", "Academies", "Tournaments"];
+  const words = ["Football jerseys", "T-shirts", "Team kits", "Names and numbers", "Tracksuits", "Training wear", "Gym wear", "Schools", "Academies", "Tournaments"];
   $("#ticker").innerHTML = [...words, ...words].map((w) => `<span>${w}</span>•`).join("");
 
   /* ---------- shop, categories and teams ---------- */

@@ -93,6 +93,48 @@
       <rect x="44" y="14" width="28" height="8" fill="${accent}"/><rect x="44" y="28" width="28" height="4" fill="${accent}"/>`;
   }
 
+  // Chest prints for T-shirts. Without `print`, a tee shows a logo block (branded apparel).
+  function teePrint(o) {
+    const t = ink(o.colour);
+    const a = o.accent || (lum(o.colour) > 0.45 ? ORANGE : ORANGE);
+    const word = (y, s, size = 8) => `<text x="60" y="${y}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="${size}" letter-spacing="1" fill="${t}">${s}</text>`;
+    switch (o.print) {
+      case "plain":
+        return "";
+      case "text":
+        return `<text x="60" y="62" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-style="italic" font-weight="900" font-size="20" fill="${a}">PLAY</text>${word(71, "HONEST SPORTS", 6)}`;
+      case "lion": {
+        const pts = [];
+        for (let i = 0; i < 24; i++) {
+          const r = i % 2 ? 10 : 15;
+          const ang = (Math.PI * 2 * i) / 24;
+          pts.push(`${(60 + r * Math.cos(ang)).toFixed(1)},${(60 + r * Math.sin(ang)).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(" ")}" fill="${a}"/><circle cx="60" cy="60" r="8" fill="${t}"/>
+          <circle cx="57" cy="58" r="1.2" fill="${o.colour}"/><circle cx="63" cy="58" r="1.2" fill="${o.colour}"/><path d="M57.5 63h5l-2.5 2.5Z" fill="${o.colour}"/>
+          ${word(86, "KENYA", 10)}`;
+      }
+      case "shield":
+        return `<path d="M60 40 L60 86" stroke="${t}" stroke-width="1.5"/>
+          <ellipse cx="60" cy="63" rx="9" ry="16" fill="${o.colour === "#d62839" ? "#1d2026" : "#d62839"}" stroke="${t}" stroke-width="1.5"/>
+          <path d="M60 48v30" stroke="#fff" stroke-width="2.5"/><path d="M54 56l6-3 6 3M54 70l6 3 6-3" stroke="#fff" stroke-width="1.5" fill="none"/>
+          ${word(50, "KENYA", 7).replace('y="50"', 'y="44"')}`;
+      case "team":
+        return `<path d="M54 46h12v7c0 6-6 9-6 9s-6-3-6-9Z" fill="${o.accent || ORANGE}"/>${word(76, (o.team || "YOUR TEAM").toUpperCase().slice(0, 14), 8)}`;
+      case "number":
+        return `<text x="60" y="78" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="34" fill="none" stroke="${a}" stroke-width="1.6">${esc(o.number || "10")}</text>`;
+      default:
+        return `<rect x="48" y="52" width="24" height="14" rx="2" fill="${ORANGE}" opacity=".9"/><text x="60" y="62" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="6" fill="#fff">LOGO</text>`;
+    }
+  }
+  function teeBack(o) {
+    const t = ink(o.colour);
+    const name = (o.name || "").toUpperCase().slice(0, 12);
+    const num = String(o.number ?? "").slice(0, 2);
+    return (name ? `<text x="60" y="50" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${name.length > 9 ? 7 : 9}" fill="${t}">${esc(name)}</text>` : "") +
+      (num ? `<text x="60" y="82" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="28" fill="${t}">${esc(num)}</text>` : "");
+  }
+
   const draw = {
     jersey,
     kit(o) {
@@ -117,7 +159,7 @@
     tee(o) {
       const a = o.accent || accentFor(o.colour);
       return `<path d="M38 22 20 34l9 16 9-5v53h44V45l9 5 9-16-18-12c-4 8-12 12-20 12s-16-4-22-12Z" fill="${o.colour}" ${lum(o.colour) > 0.8 ? 'stroke="#c9d1dc" stroke-width="1.5"' : ""}/>
-        ${o.view === "back" ? "" : `<rect x="48" y="52" width="24" height="14" rx="2" fill="${ORANGE}" opacity=".9"/><text x="60" y="62" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="6" fill="#fff">LOGO</text>`}
+        ${o.view === "back" ? teeBack(o) : teePrint(o)}
         <path d="M44 23c4 5 10 7 16 7s12-2 16-7" fill="none" stroke="${a}" stroke-width="2" opacity=".5"/>`;
     },
     polo(o) {
@@ -173,7 +215,7 @@
       const src = opts.view === "back" && p.imageBack ? p.imageBack : p.image;
       return `<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`;
     }
-    return svg(p.art, { pattern: p.pattern, long: p.long, label: p.name, ...opts });
+    return svg(p.art, { pattern: p.pattern, long: p.long, print: p.print, label: p.name, ...opts });
   }
 
   window.ART = { svg, productSvg, views: (p) => (TWO_SIDED.has(p.art) ? ["front", "back"] : ["front"]), ink, lum };
