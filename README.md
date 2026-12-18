@@ -3,7 +3,7 @@
 Website for a Kenyan business with three divisions:
 
 - **Honest Brand**: corporate branding, branded apparel, printing and signage, promotional products, engraving and stationery.
-- **Honest Sports**: football jerseys, team kits, official licensed club and national team shirts, tracksuits, training wear, gym wear and sports accessories, with a Jersey Studio and bulk team orders.
+- **Honest Sports**: football jerseys, team kits, official licensed club and national team shirts, tracksuits, training wear, gym wear and sports accessories, with football jerseys by competition and bulk team orders.
 - **Honest Customs**: import, export, motor vehicle and transit clearing, air and sea freight, warehousing and delivery.
 
 It is a static site (HTML, CSS and JavaScript) with no build step and no backend. Orders and quote requests are sent as pre-filled WhatsApp messages.
@@ -13,7 +13,7 @@ It is a static site (HTML, CSS and JavaScript) with no build step and no backend
 | Page | What it has |
 | --- | --- |
 | `index.html` | Home: hero, three divisions, featured sportswear and branding products, custom branding showcase, customs summary, how it works, projects and reviews (hidden until you add some), quote chooser |
-| `sports.html` | Honest Sports: categories, shop by team, sports shop with filters, Jersey Studio, bulk team orders, FAQ |
+| `sports.html` | Honest Sports: categories, football jerseys by competition and team, sports shop with filters, bulk team orders, FAQ |
 | `brand.html` | Honest Brand: services, branded products shop, branding quote form, FAQ |
 | `customs.html` | Honest Customs: services, clearing process, document checklist, customs quote form, FAQ |
 | `shop.html` | Shop all: search with suggestions, filters by division, category, team, size, colour, price and availability |
@@ -27,7 +27,8 @@ Every page shares the header with division menus, the footer, the cart, the prod
 - **Ready to buy**, **Made to order** and **Ordered for you** labels on every product.
 - **Official licensed** label for genuine club and national team shirts. Those are ordered through authorised suppliers; never list copies under them.
 - Team and bulk prices applied automatically in the cart (set in `BULK_TIERS`).
-- **Jersey Studio**: style, two colours, sleeves, team name, crest upload (preview only, never uploaded), printed or embroidered crest, jersey or full kit, a roster of player names, numbers and sizes, a live front and back mockup and an estimate. Sends a quotation request on WhatsApp.
+- **Football jerseys by competition**: pick a competition, a team and a kit, then a size, name and number, and add it to the cart. Club and national team shirts are genuine licensed products ordered for the customer.
+- Product photos live in `img/products/`; set `image` on a product in `data.js` to use one.
 - The cart is kept in the visitor's browser and checks minimum quantities before ordering.
 
 ## Run locally

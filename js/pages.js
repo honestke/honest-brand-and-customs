@@ -30,7 +30,7 @@
       ["brand.html", ART.svg("polo", { colour: "#0b1c35" }), "Corporate uniforms", "Honest Brand"],
       ["sports.html", ART.svg("jersey", { colour: "#ff6b35", pattern: "hoops", accent: "#0b1c35" }), "Team jerseys", "Honest Sports"],
       ["customs.html", ART.svg("container"), "Cargo clearing", "Honest Customs"],
-      ["sports.html#studio", ART.svg("jersey", { colour: "#0b1c35", view: "back", name: "Honest", number: "10", accent: "#ff6b35" }), "Names and numbers", "Jersey Studio"],
+      ["sports.html#teams", '<img src="img/products/kenya-simbas-jersey.jpg" alt="">', "Football jerseys", "Honest Sports"],
     ]
       .map(([h, a, t, s]) => `<a class="tile" href="${h}">${a}<p>${t}</p><small>${s}</small></a>`)
       .join("");

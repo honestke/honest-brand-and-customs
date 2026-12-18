@@ -23,12 +23,12 @@
           <p class="lead">Football jerseys, full team kits, tracksuits, training wear and gym gear for clubs, schools, academies and athletes. Your colours, your crest, every player's name and number.</p>
           <div class="hero-cta">
             <a class="btn orange" href="#shop">Shop sportswear</a>
-            <a class="btn ghost" href="#studio">Design your jersey</a>
+            <a class="btn ghost" href="#teams">Browse jerseys</a>
           </div>
           <div class="s-stats">
-            <div><strong>Jersey Studio</strong><span>Design and preview your kit</span></div>
+            <div><strong>Names and numbers</strong><span>On any jersey</span></div>
             <div><strong>Team prices</strong><span>Up to 15% off in bulk</span></div>
-            <div><strong>Official shirts</strong><span>Licensed, never copies</span></div>
+            <div><strong>Genuine shirts</strong><span>Ordered for you</span></div>
           </div>
         </div>
         <div class="s-hero-art" id="sHeroArt" aria-hidden="true"></div>
@@ -45,10 +45,12 @@
 
     <section class="sec soft" id="teams" aria-labelledby="teamsTitle">
       <div class="wrap">
-        <div class="shead"><div><p class="kicker">Shop by team</p><h2 class="title" id="teamsTitle">Your club. Your country. Your team.</h2></div></div>
-        <div class="teams" id="teamCards"></div>
+        <div class="shead"><div><p class="kicker">Football jerseys</p><h2 class="title" id="teamsTitle">Browse by competition</h2>
+          <p class="sub">Pick a competition and your team, choose a size, and add a name and number if you like.</p></div></div>
+        <div class="comp-grid" id="compGrid"></div>
+        <div class="comp-config" id="compConfig" aria-live="polite"></div>
         <p class="lic-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-          <span><strong>Official licensed</strong> shirts are genuine products ordered for you through authorised suppliers. Kenyan football and custom team items are original Honest designs or made in your own team's colours and crest. We do not sell copies of club or national team kits.</span></p>
+          <span>Club and national team shirts are genuine licensed products, ordered for you through authorised suppliers. We confirm the price, kit and delivery time on WhatsApp before you pay.</span></p>
       </div>
     </section>
 
@@ -57,86 +59,6 @@
         <div class="shead"><div><p class="kicker">Sports shop</p><h2 class="title" id="shopTitle">All sportswear</h2>
           <p class="sub">Look for <strong>Ready to buy</strong> for items in stock now and <strong>Made to order</strong> for kits made in your colours. Team prices apply automatically.</p></div></div>
         <div id="sportsShop"></div>
-      </div>
-    </section>
-
-    <section class="sec studio" id="studio" aria-labelledby="studioTitle">
-      <div class="wrap">
-        <div class="shead"><div><p class="kicker">Jersey Studio</p><h2 class="title" id="studioTitle">Design your team jersey</h2>
-          <p class="sub">Pick a style and colours, add your crest and every player's name, number and size. See the design, get an estimate and send it to us for a quotation.</p></div></div>
-        <div class="studio-in">
-          <div class="mock" aria-live="polite">
-            <div class="mock-views">
-              <figure><div id="mockFront"></div><figcaption>Front</figcaption></figure>
-              <figure><div id="mockBack"></div><figcaption>Back</figcaption></figure>
-            </div>
-            <div class="mock-bar">
-              <label class="sr" for="previewPlayer">Preview player</label>
-              <select id="previewPlayer"></select>
-              <div class="mock-est"><span id="estTotal">KES 0</span><small id="estDetail"></small></div>
-            </div>
-          </div>
-
-          <form class="studio-form" id="studio-form" novalidate>
-            <fieldset class="step"><legend><b>1</b> Style</legend>
-              <div class="styles" id="styleOpts"></div>
-              <label style="margin-top:14px">Sleeves
-                <select name="sleeves"><option value="short">Short sleeves</option><option value="long">Long sleeves (+ KES 200)</option></select></label>
-            </fieldset>
-
-            <fieldset class="step"><legend><b>2</b> Colours</legend>
-              <p class="form-hint">Main colour: <strong id="c1Name"></strong></p>
-              <div class="swatches" id="c1"></div>
-              <p class="form-hint" style="margin-top:12px">Second colour: <strong id="c2Name"></strong></p>
-              <div class="swatches" id="c2"></div>
-            </fieldset>
-
-            <fieldset class="step"><legend><b>3</b> Team and crest</legend>
-              <label>Team name<input name="team" maxlength="20" placeholder="e.g. Eastlands Stars FC"></label>
-              <label class="upload" style="margin-top:12px">
-                <span class="prev" id="logoPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span>
-                <span><strong>Upload your crest or logo</strong><br><span class="form-hint">PNG or JPG, up to 3 MB. It is shown on the preview only; send the file to us in the WhatsApp chat.</span></span>
-                <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-              </label>
-              <p class="form-error" id="logoError" role="alert" hidden></p>
-            </fieldset>
-
-            <fieldset class="step"><legend><b>4</b> Finish and kit</legend>
-              <div class="seg">
-                <label><input type="radio" name="finish" value="print" checked>Printed crest<small>Sublimation, included</small></label>
-                <label><input type="radio" name="finish" value="embroidery">Embroidered crest<small>+ KES 200 per jersey</small></label>
-              </div>
-              <div class="seg" style="margin-top:8px">
-                <label><input type="radio" name="kit" value="jersey" checked>Jersey only<small>From KES 1,200</small></label>
-                <label><input type="radio" name="kit" value="full">Jersey, shorts and socks<small>+ KES 1,000 per player</small></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="step"><legend><b>5</b> Players</legend>
-              <table class="roster">
-                <thead><tr><th>Name on back</th><th>No.</th><th>Size</th><th><span class="sr">Remove</span></th></tr></thead>
-                <tbody id="roster"></tbody>
-              </table>
-              <p class="dup" id="dupNote" hidden></p>
-              <div class="roster-tools">
-                <button type="button" class="btn line sm" id="addPlayer">+ Add player</button>
-                <button type="button" class="btn line sm" id="addSquad">Fill to 11 players</button>
-                <span class="form-hint" id="rosterCount"></span>
-              </div>
-            </fieldset>
-
-            <fieldset class="step"><legend><b>6</b> Send for a quotation</legend>
-              <div class="row2">
-                <label>Your name<input name="name" required autocomplete="name"></label>
-                <label>Needed by (optional)<input name="date" type="date"></label>
-              </div>
-              <label style="margin-top:12px">Notes (optional)<textarea name="notes" rows="2" placeholder="Sponsor logo, captain's armband, delivery town…"></textarea></label>
-              <p class="form-error" id="studioError" role="alert" hidden></p>
-              <button class="btn orange full" type="submit" style="margin-top:12px">Request quotation on WhatsApp</button>
-              <p class="tiny" style="margin-top:8px">The estimate uses our standard prices. We confirm the final price and send a design proof before production.</p>
-            </fieldset>
-          </form>
-        </div>
       </div>
     </section>
 

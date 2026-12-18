@@ -132,12 +132,15 @@ window.CATEGORIES = {
 /* Shop-by-team collections. `licensed: true` means official licensed merchandise,
    sourced through authorised suppliers; never list replicas under these. */
 window.COLLECTIONS = [
-  { id: "epl", label: "English Premier League", licensed: true },
-  { id: "laliga", label: "La Liga", licensed: true },
-  { id: "ucl", label: "Champions League clubs", licensed: true },
-  { id: "international", label: "International football", licensed: true },
-  { id: "kenyan", label: "Kenyan football", licensed: false },
-  { id: "custom", label: "Custom team jerseys", licensed: false },
+  { id: "epl", label: "English Premier League", licensed: true, colour: "#3d195b", teams: ["Arsenal", "Chelsea", "Liverpool", "Manchester United", "Manchester City", "Tottenham", "Newcastle United", "Aston Villa"] },
+  { id: "laliga", label: "La Liga", licensed: true, colour: "#ee2523", teams: ["Real Madrid", "Barcelona", "Atletico Madrid", "Sevilla"] },
+  { id: "seriea", label: "Serie A", licensed: true, colour: "#0a2f6b", teams: ["Juventus", "AC Milan", "Inter Milan", "Napoli", "AS Roma"] },
+  { id: "bundesliga", label: "Bundesliga", licensed: true, colour: "#d20515", teams: ["Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig"] },
+  { id: "ligue1", label: "Ligue 1", licensed: true, colour: "#091c3e", teams: ["Paris Saint-Germain", "Marseille", "Monaco", "Lyon"] },
+  { id: "ucl", label: "Champions League clubs", licensed: true, colour: "#0b1c35", teams: ["Benfica", "Porto", "Ajax", "Celtic", "Galatasaray"] },
+  { id: "international", label: "National teams", licensed: true, colour: "#1a9c55", teams: ["Argentina", "Brazil", "France", "England", "Portugal", "Spain", "Germany", "Morocco", "Senegal", "Nigeria"] },
+  { id: "kenyan", label: "Kenya supporter jerseys", licensed: false, image: "img/products/kenya-simbas-jersey.jpg" },
+  { id: "custom", label: "Custom team jerseys", licensed: false, colour: "#ff6b35" },
 ];
 
 /* ---------- products ----------
@@ -162,11 +165,16 @@ window.PRODUCTS = [
   { id: "keyholder", div: "brand", cat: "engraving", name: "Engraved keyholder", price: 300, min: 10, status: "made", bulk: true, art: "key", colours: [C.grey, C.black], desc: "Metal keyholder engraved on both sides." },
 
   // ---- Honest Sports ----
-  { id: "custom-jersey", div: "sports", cat: "jerseys", collection: "custom", name: "Custom football jersey", price: 1200, min: 1, status: "made", bulk: true, licence: "honest", art: "jersey", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, badge: "Name and number included", desc: "Breathable sublimated jersey in your team colours, with your crest, player name and number. Design yours in the Jersey Studio." },
+  { id: "custom-jersey", div: "sports", cat: "jerseys", collection: "custom", name: "Custom football jersey", price: 1200, min: 1, status: "made", bulk: true, licence: "honest", art: "jersey", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, badge: "Name and number included", desc: "Breathable sublimated jersey in your team colours, with your crest, player name and number. For a whole team, send us your roster with the bulk order form." },
   { id: "official-epl", div: "sports", cat: "jerseys", collection: "epl", name: "Official Premier League club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed home, away or third shirt for the club you choose, ordered through authorised suppliers. Tell us the club and season and we confirm price and delivery time." },
   { id: "official-laliga", div: "sports", cat: "jerseys", collection: "laliga", name: "Official La Liga club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the La Liga club you choose, ordered through authorised suppliers." },
   { id: "official-ucl", div: "sports", cat: "jerseys", collection: "ucl", name: "Official European club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for a club playing in European competition, ordered through authorised suppliers." },
+  { id: "official-seriea", div: "sports", cat: "jerseys", collection: "seriea", name: "Official Serie A club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the Serie A club you choose, ordered through authorised suppliers." },
+  { id: "official-bundesliga", div: "sports", cat: "jerseys", collection: "bundesliga", name: "Official Bundesliga club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the Bundesliga club you choose, ordered through authorised suppliers." },
+  { id: "official-ligue1", div: "sports", cat: "jerseys", collection: "ligue1", name: "Official Ligue 1 club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the Ligue 1 club you choose, ordered through authorised suppliers." },
   { id: "official-national", div: "sports", cat: "jerseys", collection: "international", name: "Official national team jersey", price: 7000, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your team's colours", hex: "#3d4b63" }], sizes: ALL_SIZES, askTeam: true, desc: "Genuine licensed national team shirt for the country you choose, ordered through authorised suppliers." },
+  { id: "kenya-simbas-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Simbas supporter jersey", price: 1800, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-simbas-jersey.jpg", colours: [{ name: "Black and green", hex: "#1a9c55" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby simbas lion sevens supporter", desc: "Black and green rugby-style supporter jersey with lion prints, Kenyan flags and \"Go Champions Simbas!\" across the chest. Add a name and number on the back for KES 200." },
+  { id: "kenya-shield-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Maasai shield supporter jersey", price: 1800, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-shield-jersey.jpg", colours: [{ name: "Red", hex: "#d62839" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby maasai shield sevens supporter", desc: "Red supporter jersey with Maasai shield and spear prints, Kenyan flags on the sleeves and KENYA across the chest. Add a name and number on the back for KES 200." },
   { id: "kenya-tee", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya colours supporter jersey", price: 1500, min: 1, personalise: 200, status: "ready", bulk: true, licence: "honest", art: "jersey", pattern: "sash", colours: [C.black, C.red, C.green, C.white], sizes: ALL_SIZES, desc: "Original Honest design in black, red, green and white for match days. Add a name and number for KES 200." },
   { id: "local-club", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenyan club and county team jersey", price: 1300, min: 11, status: "made", bulk: true, licence: "honest", art: "jersey", pattern: "hoops", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, desc: "Made for local clubs, county teams and community leagues in your own colours and crest." },
   { id: "sports-tee", div: "sports", cat: "tshirts", name: "Plain sports T-shirt", price: 700, min: 1, status: "ready", bulk: true, licence: "honest", art: "tee", print: "plain", personalise: 200, tags: "tshirt tee", colours: [C.black, C.white, C.navy, C.red, C.royal, C.green, C.orange, C.grey], sizes: ALL_SIZES, desc: "Soft, breathable T-shirt for training and everyday wear. Add a name and number on the back for KES 200." },
@@ -203,9 +211,9 @@ window.FAQS = {
     { q: "Do you design the artwork?", a: "Yes. Send us your logo or an idea. Simple layouts are free with your order, and full logo design is quoted separately." },
   ],
   sports: [
-    { q: "Are your club jerseys genuine?", a: "Items marked Official licensed are genuine products ordered through authorised suppliers. Everything else in Honest Sports is an original Honest design or made in your own team's colours and crest. We do not sell copies of club or national team kits." },
+    { q: "Are your club jerseys genuine?", a: "Items marked Official licensed are genuine products ordered through authorised suppliers. Everything else in Honest Sports is a supporter design or made in your own team's colours and crest. We do not sell copies of club or national team kits." },
     { q: "How long do custom jerseys take?", a: "Usually 7 to 10 working days after you approve the design proof. Tell us your match or tournament date and we will plan around it." },
-    { q: "Can every player have a different size, name and number?", a: "Yes. Add each player in the Jersey Studio, or send us a list, and every jersey is made to that roster." },
+    { q: "Can every player have a different size, name and number?", a: "Yes. Send us a list of names, numbers and sizes with your bulk order, and every jersey is made to that roster." },
     { q: "Do you give team discounts?", a: "Yes. Discounts apply automatically from 20 pieces of the same item, and rise at 50 and 100 pieces." },
   ],
   customs: [

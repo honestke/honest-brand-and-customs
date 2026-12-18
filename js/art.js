@@ -218,5 +218,5 @@
     return svg(p.art, { pattern: p.pattern, long: p.long, print: p.print, label: p.name, ...opts });
   }
 
-  window.ART = { svg, productSvg, views: (p) => (TWO_SIDED.has(p.art) ? ["front", "back"] : ["front"]), ink, lum };
+  window.ART = { svg, productSvg, views: (p) => (p.image ? (p.imageBack ? ["front", "back"] : ["front"]) : TWO_SIDED.has(p.art) ? ["front", "back"] : ["front"]), ink, lum };
 })();

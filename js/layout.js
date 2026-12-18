@@ -33,7 +33,7 @@
     },
     {
       href: "sports.html", label: "Honest Sports", id: "sports",
-      sub: [["sports.html#shop", "Sports shop"], ["sports.html#teams", "Shop by team"], ["sports.html#studio", "Jersey Studio"], ["sports.html#bulk", "Bulk team orders"]],
+      sub: [["sports.html#shop", "Sports shop"], ["sports.html#teams", "Football jerseys by competition"], ["sports.html#bulk", "Bulk team orders"]],
     },
     {
       href: "customs.html", label: "Honest Customs", id: "customs",
@@ -241,7 +241,7 @@
       items.innerHTML = cart
         .map((l, i) => {
           const p = byId(l.id);
-          const colour = (p.colours || []).find((c) => c.name === l.colour)?.hex;
+          const colour = ((p.colours || []).find((c) => c.name === l.colour) || (p.colours || [])[0])?.hex;
           const off = p.bulk ? tierFor(productQty(l.id)) : 0;
           return `<div class="line" data-i="${i}">
             <div class="l-art">${window.ART.productSvg(p, { colour, name: l.pname, number: l.pnum })}</div>
@@ -464,7 +464,7 @@
         ${p.licence === "official" ? `<p class="pm-note">${icon("check")} Genuine licensed merchandise only. We never sell copies of club or national team kits.</p>` : ""}
         <div class="pm-more">
           <a class="btn line sm" id="pmWa" target="_blank" rel="noopener">${WA_ICON} Ask on WhatsApp</a>
-          ${p.custom ? `<a class="btn line sm" href="sports.html?design=${p.id}#studio">${icon("palette")} Design a full team kit</a>` : ""}
+          ${p.custom ? `<a class="btn line sm" href="sports.html#bulk">${icon("users")} Get a team quote</a>` : ""}
         </div>
       </div>
     </form>`;
