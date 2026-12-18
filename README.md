@@ -29,6 +29,7 @@ Every page shares the header with division menus, the footer, the cart, the prod
 - Team and bulk prices applied automatically in the cart (set in `BULK_TIERS`).
 - **Football jerseys by competition**: pick a competition, a team and a kit, then a size, name and number, and add it to the cart. Club and national team shirts are genuine licensed products ordered for the customer.
 - Product photos live in `img/products/`; set `image` on a product in `data.js` to use one.
+- Background and section photos (stadiums, players, balls, gym) are free Unsplash photos listed in `PHOTOS` in `data.js`. Replace any of them with your own pictures.
 - The cart is kept in the visitor's browser and checks minimum quantities before ordering.
 
 ## Run locally

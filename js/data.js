@@ -110,6 +110,27 @@ window.BULK_TIERS = [
 ];
 
 /* ---------- categories ---------- */
+/* Sports photos from Unsplash (free to use under the Unsplash licence). Swap for your own photos any time. */
+window.PHOTOS = {
+  nightPitch: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1600&q=70",
+  stadium: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=70",
+  ballBoot: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=70",
+  ballGrass: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=70",
+  player: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=70",
+  balls: "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=70",
+  pitchAbove: "https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=900&q=70",
+  gym: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=70",
+  workout: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=70",
+  duel: "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=900&q=70",
+  strike: "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&w=900&q=70",
+  kick: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=900&q=70",
+  ball: "https://images.unsplash.com/photo-1589487391730-58f20eb2c308?auto=format&fit=crop&w=900&q=70",
+  boots: "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=900&q=70",
+  matchBall: "https://images.unsplash.com/photo-1486286701208-1d58e9338013?auto=format&fit=crop&w=900&q=70",
+  line: "https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=900&q=70",
+};
+const PH = window.PHOTOS;
+
 window.CATEGORIES = {
   brand: [
     { id: "apparel", label: "Branded apparel" },
@@ -118,29 +139,29 @@ window.CATEGORIES = {
     { id: "engraving", label: "Engraving" },
   ],
   sports: [
-    { id: "jerseys", label: "Football jerseys", icon: "shirt" },
-    { id: "tshirts", label: "T-shirts", icon: "shirt" },
-    { id: "kits", label: "Team kits", icon: "users" },
-    { id: "training", label: "Training wear", icon: "whistle" },
-    { id: "tracksuits", label: "Tracksuits", icon: "shirt" },
-    { id: "activewear", label: "Gym and activewear", icon: "trophy" },
-    { id: "accessories", label: "Accessories", icon: "ball" },
-    { id: "team", label: "Custom team orders", icon: "school" },
+    { id: "jerseys", label: "Football jerseys", icon: "shirt", photo: PH.player },
+    { id: "tshirts", label: "T-shirts", icon: "shirt", photo: PH.kick },
+    { id: "kits", label: "Team kits", icon: "users", photo: PH.duel },
+    { id: "training", label: "Training wear", icon: "whistle", photo: PH.balls },
+    { id: "tracksuits", label: "Tracksuits", icon: "shirt", photo: PH.line },
+    { id: "activewear", label: "Gym and activewear", icon: "trophy", photo: PH.gym },
+    { id: "accessories", label: "Accessories", icon: "ball", photo: PH.boots },
+    { id: "team", label: "Custom team orders", icon: "school", photo: PH.strike },
   ],
 };
 
 /* Shop-by-team collections. `licensed: true` means official licensed merchandise,
    sourced through authorised suppliers; never list replicas under these. */
 window.COLLECTIONS = [
-  { id: "epl", label: "English Premier League", licensed: true, colour: "#3d195b", teams: ["Arsenal", "Chelsea", "Liverpool", "Manchester United", "Manchester City", "Tottenham", "Newcastle United", "Aston Villa"] },
-  { id: "laliga", label: "La Liga", licensed: true, colour: "#ee2523", teams: ["Real Madrid", "Barcelona", "Atletico Madrid", "Sevilla"] },
-  { id: "seriea", label: "Serie A", licensed: true, colour: "#0a2f6b", teams: ["Juventus", "AC Milan", "Inter Milan", "Napoli", "AS Roma"] },
-  { id: "bundesliga", label: "Bundesliga", licensed: true, colour: "#d20515", teams: ["Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig"] },
-  { id: "ligue1", label: "Ligue 1", licensed: true, colour: "#091c3e", teams: ["Paris Saint-Germain", "Marseille", "Monaco", "Lyon"] },
-  { id: "ucl", label: "Champions League clubs", licensed: true, colour: "#0b1c35", teams: ["Benfica", "Porto", "Ajax", "Celtic", "Galatasaray"] },
-  { id: "international", label: "National teams", licensed: true, colour: "#1a9c55", teams: ["Argentina", "Brazil", "France", "England", "Portugal", "Spain", "Germany", "Morocco", "Senegal", "Nigeria"] },
+  { id: "epl", photo: PH.stadium, label: "English Premier League", licensed: true, colour: "#3d195b", teams: ["Arsenal", "Chelsea", "Liverpool", "Manchester United", "Manchester City", "Tottenham", "Newcastle United", "Aston Villa"] },
+  { id: "laliga", photo: PH.duel, label: "La Liga", licensed: true, colour: "#ee2523", teams: ["Real Madrid", "Barcelona", "Atletico Madrid", "Sevilla"] },
+  { id: "seriea", photo: PH.ball, label: "Serie A", licensed: true, colour: "#0a2f6b", teams: ["Juventus", "AC Milan", "Inter Milan", "Napoli", "AS Roma"] },
+  { id: "bundesliga", photo: PH.pitchAbove, label: "Bundesliga", licensed: true, colour: "#d20515", teams: ["Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig"] },
+  { id: "ligue1", photo: PH.nightPitch, label: "Ligue 1", licensed: true, colour: "#091c3e", teams: ["Paris Saint-Germain", "Marseille", "Monaco", "Lyon"] },
+  { id: "ucl", photo: PH.matchBall, label: "Champions League clubs", licensed: true, colour: "#0b1c35", teams: ["Benfica", "Porto", "Ajax", "Celtic", "Galatasaray"] },
+  { id: "international", photo: PH.player, label: "National teams", licensed: true, colour: "#1a9c55", teams: ["Argentina", "Brazil", "France", "England", "Portugal", "Spain", "Germany", "Morocco", "Senegal", "Nigeria"] },
   { id: "kenyan", label: "Kenya supporter jerseys", licensed: false, image: "img/products/kenya-simbas-jersey.jpg" },
-  { id: "custom", label: "Custom team jerseys", licensed: false, colour: "#ff6b35" },
+  { id: "custom", photo: PH.kick, label: "Custom team jerseys", licensed: false, colour: "#ff6b35" },
 ];
 
 /* ---------- products ----------
@@ -173,8 +194,8 @@ window.PRODUCTS = [
   { id: "official-bundesliga", div: "sports", cat: "jerseys", collection: "bundesliga", name: "Official Bundesliga club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the Bundesliga club you choose, ordered through authorised suppliers." },
   { id: "official-ligue1", div: "sports", cat: "jerseys", collection: "ligue1", name: "Official Ligue 1 club jersey", price: 7500, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your club's colours", hex: "#3d4b63" }], sizes: ADULT, askTeam: true, desc: "Genuine licensed shirt for the Ligue 1 club you choose, ordered through authorised suppliers." },
   { id: "official-national", div: "sports", cat: "jerseys", collection: "international", name: "Official national team jersey", price: 7000, priceFrom: true, min: 1, status: "sourced", licence: "official", art: "jersey", colours: [{ name: "Your team's colours", hex: "#3d4b63" }], sizes: ALL_SIZES, askTeam: true, desc: "Genuine licensed national team shirt for the country you choose, ordered through authorised suppliers." },
-  { id: "kenya-simbas-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Simbas supporter jersey", price: 1800, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-simbas-jersey.jpg", colours: [{ name: "Black and green", hex: "#1a9c55" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby simbas lion sevens supporter", desc: "Black and green rugby-style supporter jersey with lion prints, Kenyan flags and \"Go Champions Simbas!\" across the chest. Add a name and number on the back for KES 200." },
-  { id: "kenya-shield-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Maasai shield supporter jersey", price: 1800, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-shield-jersey.jpg", colours: [{ name: "Red", hex: "#d62839" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby maasai shield sevens supporter", desc: "Red supporter jersey with Maasai shield and spear prints, Kenyan flags on the sleeves and KENYA across the chest. Add a name and number on the back for KES 200." },
+  { id: "kenya-simbas-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Simbas rugby jersey", price: 3000, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-simbas-jersey.jpg", colours: [{ name: "Black and green", hex: "#1a9c55" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby simbas lion sevens supporter", desc: "Black and green rugby-style supporter jersey with lion prints, Kenyan flags and \"Go Champions Simbas!\" across the chest. Add a name and number on the back for KES 200." },
+  { id: "kenya-shield-jersey", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya Maasai shield rugby jersey", price: 3000, min: 1, status: "ready", bulk: true, art: "jersey", image: "img/products/kenya-shield-jersey.jpg", colours: [{ name: "Red", hex: "#d62839" }], sizes: ALL_SIZES, personalise: 200, badge: "New", tags: "rugby maasai shield sevens supporter", desc: "Red supporter jersey with Maasai shield and spear prints, Kenyan flags on the sleeves and KENYA across the chest. Add a name and number on the back for KES 200." },
   { id: "kenya-tee", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenya colours supporter jersey", price: 1500, min: 1, personalise: 200, status: "ready", bulk: true, licence: "honest", art: "jersey", pattern: "sash", colours: [C.black, C.red, C.green, C.white], sizes: ALL_SIZES, desc: "Original Honest design in black, red, green and white for match days. Add a name and number for KES 200." },
   { id: "local-club", div: "sports", cat: "jerseys", collection: "kenyan", name: "Kenyan club and county team jersey", price: 1300, min: 11, status: "made", bulk: true, licence: "honest", art: "jersey", pattern: "hoops", colours: KIT_COLOURS, sizes: ALL_SIZES, custom: true, desc: "Made for local clubs, county teams and community leagues in your own colours and crest." },
   { id: "sports-tee", div: "sports", cat: "tshirts", name: "Plain sports T-shirt", price: 700, min: 1, status: "ready", bulk: true, licence: "honest", art: "tee", print: "plain", personalise: 200, tags: "tshirt tee", colours: [C.black, C.white, C.navy, C.red, C.royal, C.green, C.orange, C.grey], sizes: ALL_SIZES, desc: "Soft, breathable T-shirt for training and everyday wear. Add a name and number on the back for KES 200." },

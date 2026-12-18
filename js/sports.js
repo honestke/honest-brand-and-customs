@@ -18,7 +18,7 @@
   const counts = {};
   window.PRODUCTS.filter((p) => p.div === "sports").forEach((p) => (counts[p.cat] = (counts[p.cat] || 0) + 1));
   $("#catTiles").innerHTML = window.CATEGORIES.sports
-    .map((c) => `<button class="cat-tile" data-cat="${c.id}">${icon(c.icon)}<strong>${esc(c.label)}</strong><small>${counts[c.id] || 0} products</small></button>`)
+    .map((c) => `<button class="cat-tile${c.photo ? " has-photo" : ""}" data-cat="${c.id}">${c.photo ? `<img class="ct-photo" src="${esc(c.photo)}" alt="" loading="lazy">` : ""}${icon(c.icon)}<strong>${esc(c.label)}</strong><small>${counts[c.id] || 0} products</small></button>`)
     .join("");
   $("#catTiles").addEventListener("click", (e) => {
     const t = e.target.closest("[data-cat]");
@@ -27,6 +27,18 @@
     goShop();
   });
 
+  /* ---------- match day photo strip ---------- */
+  const strip = $("#photoStrip");
+  if (strip) {
+    const P = window.PHOTOS;
+    strip.innerHTML = [
+      [P.player, "Match day", "Jerseys with names and numbers"],
+      [P.duel, "Team kits", "Shirt, shorts and socks"],
+      [P.balls, "Training", "Bibs, balls and drills"],
+      [P.gym, "Gym wear", "Built to move"],
+    ].map(([src, t, s]) => `<figure><img src="${src}" alt="" loading="lazy"><figcaption><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join("");
+  }
+
   /* ---------- football jerseys by competition ---------- */
   const comps = window.COLLECTIONS;
   const KITS = ["Home", "Away", "Third"];
@@ -34,9 +46,8 @@
 
   $("#compGrid").innerHTML = comps
     .map((c) => {
-      const pic = c.image
-        ? `<img src="${esc(c.image)}" alt="" loading="lazy">`
-        : ART.svg("jersey", { colour: "#ffffff", accent: c.colour, pattern: c.id === "custom" ? "stripes" : "plain", crest: false });
+      const src = c.image || c.photo;
+      const pic = src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ART.svg("jersey", { colour: "#ffffff", accent: c.colour, crest: false });
       return `<button class="comp" data-col="${c.id}" style="--c:${c.colour || "#0b1c35"}" aria-pressed="${c.id === st.col}">${pic}<span>${esc(c.label)}</span></button>`;
     })
     .join("");

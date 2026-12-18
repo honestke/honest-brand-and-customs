@@ -489,3 +489,33 @@ a.c-card:hover{border-color:var(--navy2)}
 .checks.lg .check{padding:8px 12px;font-size:14px}
 @media(max-width:560px){.who{grid-template-columns:1fr}}
 
+
+/* sports photos */
+.s-hero{background:linear-gradient(90deg,rgba(11,28,53,.97) 30%,rgba(11,28,53,.72) 60%,rgba(11,28,53,.35)),var(--hero-photo,none) center/cover,var(--navy)}
+.s-hero::before{opacity:.88}
+.bulk{background:linear-gradient(90deg,rgba(11,28,53,.97) 40%,rgba(11,28,53,.8)),var(--bulk-photo,none) center/cover,var(--navy)}
+.division .d-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.32;transition:transform .5s}
+.division.d-sports:hover .d-photo{transform:scale(1.05)}
+.division.d-sports>*:not(.d-photo){position:relative;z-index:1}
+.division.d-sports .d-art{display:none}
+.cat-tile.has-photo{padding:0 0 16px;gap:8px}
+.cat-tile .ct-photo{width:100%;height:96px;object-fit:cover;transition:transform .4s}
+.cat-tile:hover .ct-photo{transform:scale(1.06)}
+.cat-tile.has-photo svg{margin:-28px 0 0 14px;position:relative;box-shadow:0 0 0 3px #fff}
+.cat-tile.has-photo strong,.cat-tile.has-photo small{padding-inline:16px}
+.comp img{object-fit:cover}
+.comp::after{background:linear-gradient(180deg,rgba(11,28,53,.15) 20%,rgba(11,28,53,.85))}
+.comp:hover img{transform:scale(1.06)}
+.comp img{transition:transform .4s}
+.photo-strip{background:var(--navy);padding:0}
+.strip{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;isolation:isolate}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figure::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(11,28,53,.9))}
+.strip figcaption{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;display:grid}
+.strip strong{font:800 italic 26px/1 var(--sport);text-transform:uppercase}
+.strip strong::before{content:"";display:block;width:28px;height:4px;background:var(--orange);margin-bottom:8px}
+.strip span{color:#d5deea;font-size:13px;margin-top:4px}
+@media(max-width:800px){.strip{grid-template-columns:1fr 1fr}.strip strong{font-size:20px}}
+@media(max-width:620px){.cat-tile .ct-photo{height:80px}}

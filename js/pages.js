@@ -15,7 +15,7 @@
   if (divEl) {
     const arts = { brand: ART.svg("polo", { colour: "#ff6b35" }), sports: ART.svg("jersey", { colour: "#ff6b35", pattern: "stripes" }), customs: ART.svg("container") };
     divEl.innerHTML = Object.entries(window.DIVISIONS)
-      .map(([k, d], i) => `<a class="division d-${k} reveal" href="${d.page}">
+      .map(([k, d], i) => `<a class="division d-${k} reveal" href="${d.page}">${k === "sports" ? `<img class="d-photo" src="${window.PHOTOS.stadium}" alt="" loading="lazy">` : ""}
         <span class="d-art" aria-hidden="true">${arts[k]}</span>
         <span class="num">0${i + 1}</span>
         <h3>${d.name}</h3>
